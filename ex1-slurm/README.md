@@ -9,7 +9,7 @@ A Python analysis was submitted as a batch job, and it failed. Ask the agent to 
 | [job-33118709.out](job-33118709.out) | Standard output from the failed run |
 | [job-33118709.err](job-33118709.err) | Error output from the failed run |
 
-A conda environment with NumPy, `ai-workshop`, has been created for this exercise. Use it in the fix instead of creating a new environment.
+The required Python environment, `python-common`, is specified in the repository's [CLAUDE.md](../CLAUDE.md), which Claude Code loads automatically. The fix should use it instead of creating a new environment.
 
 ## Steps
 
@@ -26,10 +26,10 @@ A conda environment with NumPy, `ai-workshop`, has been created for this exercis
    My Slurm job failed. Read slurm.sh, analysis.py and the job-33118709 output and error files, and explain what went wrong.
    ```
 
-3. Ask it to propose a fix that uses the provided environment, for example:
+3. Ask it to propose a fix, for example:
 
    ```
-   A conda environment named ai-workshop with NumPy already exists. Update slurm.sh to activate it before running analysis.py.
+   Propose a fix to slurm.sh so that analysis.py runs successfully.
    ```
 
 4. Review the proposed changes before accepting them.
@@ -38,5 +38,5 @@ A conda environment with NumPy, `ai-workshop`, has been created for this exercis
 
 - Did the agent find the actual error in `job-33118709.err` (`ModuleNotFoundError: No module named 'numpy'`)?
 - Does its explanation match what `slurm.sh` does (it loads `miniconda` but never activates an environment that has NumPy)?
-- Does the fix activate `ai-workshop` in `slurm.sh` after `module load miniconda`, instead of creating a new environment or installing packages?
+- Does the fix activate `python-common` in `slurm.sh`, as required by `CLAUDE.md`, instead of creating a new environment or installing packages?
 - Is the proposed fix something you would run on the cluster, and does it change only what is needed?

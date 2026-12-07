@@ -8,7 +8,7 @@ This repo provides the hands-on exercises for the workshop on using coding agent
 | [ex2-permission](ex2-permission/) | **Understanding permission modes**<br>Switching permission modes and deciding when the agent should ask before editing files or running commands |
 | [ex3-prompt](ex3-prompt/) | **Writing descriptive prompts**<br>Comparing the results of a vague prompt and a detailed one, and seeing how context, constraints and the expected output change the result |
 | [ex4-skill](ex4-skill/) | **Plotting scientific figures with a skill**<br>Using a project skill to make consistent, publication-style plots |
-| [ex5-research-project](ex5-research-project/) | **Running a research project with an agent**<br>Working with an agent to clean, analyze and plot 30 years of daily temperature data |
+| [ex5-temperature-project](ex5-temperature-project/) | **Running a research project with an agent**<br>Working with an agent to clean, analyze and plot 30 years of daily temperature data |
 
 ## Getting started
 
@@ -39,3 +39,13 @@ This repo provides the hands-on exercises for the workshop on using coding agent
    ```
 
    Then follow the README in that folder. To switch exercises, exit Claude Code with `/exit` and repeat this step in the next folder.
+
+## About `CLAUDE.md`
+
+The repo root contains a [`CLAUDE.md`](CLAUDE.md) file. Claude Code reads it automatically at the start of every session, including when you launch it from inside an exercise folder, and treats its contents as standing instructions. Here it tells the agent to:
+
+- keep work light and not submit batch jobs or install packages
+- run all Python in the `python-common` conda environment
+- stay inside the current exercise folder and write outputs to new files instead of editing inputs
+
+You can use a `CLAUDE.md` like this in your own projects to record conventions the agent should always follow.

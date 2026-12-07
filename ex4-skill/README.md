@@ -1,6 +1,6 @@
 # Exercise 4: Plotting scientific figures with a skill
 
-Use a Claude Code skill to make consistent, publication-style plots of simulation benchmark data. A skill stores detailed instructions, like the descriptive prompt in Exercise 3, so the agent applies them every time without you repeating them.
+Use a Claude Code skill to make consistent, publication-style plots of simulation benchmark data. A skill stores detailed instructions, so the agent applies them every time without you repeating them.
 
 | File | Description |
 |---|---|
@@ -28,16 +28,18 @@ Use a Claude Code skill to make consistent, publication-style plots of simulatio
    claude
    ```
 
-2. Ask it to make the plots, for example:
+2. Check that the skill is available. Type `/skills` and confirm that `figure-plotting` is listed.
+
+3. Invoke the skill explicitly by typing its name as a slash command, followed by your request:
 
    ```
-   Plot the runtime scaling for data/nucleosome_runtime.csv and data/ribosome_runtime.csv.
+   /figure-plotting Plot the runtime scaling for data/nucleosome_runtime.csv and data/ribosome_runtime.csv.
    ```
 
-3. Check the figures:
+4. Check the figures:
    - Both figures use the same style, colors and line styles.
    - The legend order is Baseline, Optimization 1, Optimization 2, then Ideal Scaling.
    - The x-axis is base-2 logarithmic with ticks at the core counts in the data.
    - A gray dotted `Ideal Scaling` reference line is included.
 
-4. Compare the ribosome figure with the ones you made in Exercise 3. A short prompt plus the skill should match or improve on the descriptive prompt.
+5. Compare the ribosome figure with the ones you made in Exercise 3. A short prompt plus the skill should match or improve on the descriptive prompt.
