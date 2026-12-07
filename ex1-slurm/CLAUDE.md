@@ -9,9 +9,13 @@ This repo holds hands-on teaching exercises. All data is synthetic.
 
 ## Python environment (required)
 - All Python code in every exercise must run in the `python-common` conda environment.
-- In interactive sessions, activate it before running Python:
+- In interactive sessions, load Miniconda and list the available environments to find `python-common`:
   ```bash
   module load miniconda
+  conda env list
+  ```
+- After confirming `python-common` is listed, activate it before running Python:
+  ```bash
   conda activate python-common
   ```
 
