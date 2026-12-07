@@ -15,10 +15,11 @@ For runtime plots, use the metadata verbatim for the plot title and axis labels.
 
 ## Workflow
 1. Inspect the input dataset, column names, units and missing values. Never modify original data or invent values.
-2. Choose an appropriate plot for the user's scientific question. Generate plotting code as needed; no prewritten script is required.
+2. Choose an appropriate plot for the user's scientific question. Do not create or deliver a plotting script or other source-code file; use an available execution method to produce the requested PNGs directly.
+	If Python or a Python library is needed, load and activate the available environment first with `module load miniconda` and `conda activate python-common`.
 3. Apply the `research.mplstyle` file alongside this skill (from the project root: `.claude/skills/figure-plotting/research.mplstyle`).
 4. Label axes with meaningful names and units. Include a legend when multiple series are present.
-5. Save and validate the outputs, then report their paths.
+5. Save and validate each individual plot. Also create one combined PNG containing all individual plot PNGs generated for the current request, arranged so each plot is readable. Save and validate that combined image, then report the paths to all PNGs. Do not include unrelated PNGs or overwrite existing files without approval.
 
 ## Figure standards
 - Canvas: 8 × 6 inches (4:3 aspect ratio).
@@ -51,7 +52,7 @@ For runtime plots, use the metadata verbatim for the plot title and axis labels.
 - Do not modify the original dataset.
 
 ## Output and validation
-- Save each figure in `figures/` as transparent PNG only (300 DPI). Do not generate PDF, SVG, or other figure formats.
+- Save each individual figure in `figures/` as transparent PNG only (300 DPI). Also save the combined image in `figures/` as PNG. Do not generate PDF, SVG, script files, or other output formats.
 - Preserve exact canvas dimensions: PNG must be 2400 × 1800 pixels. Avoid `bbox_inches="tight"`; use layout adjustment instead.
 - Check data accuracy, axis labels, units, legend readability, order, styling, and absence of overlap.
 - Do not overwrite existing files without approval. Use a new descriptive filename when needed.

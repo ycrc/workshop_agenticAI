@@ -36,6 +36,8 @@ Use a Claude Code skill to make consistent, publication-style plots of simulatio
    /figure-plotting Plot the runtime scaling for data/nucleosome_runtime.csv and data/ribosome_runtime.csv.
    ```
 
+   The agent should return the individual plot PNGs and one combined PNG containing both plots. It should not create or deliver a plotting script.
+
 4. Check the figures:
    - Both figures use the same style, colors and line styles.
    - The legend order is Baseline, Optimization 1, Optimization 2, then Ideal Scaling.
