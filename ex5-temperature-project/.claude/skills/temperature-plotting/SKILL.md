@@ -1,23 +1,40 @@
 ---
 name: temperature-plotting
-description: Aggregate daily high and low temperature data and create consistent weekly, monthly, seasonal or annual temperature plots. Use when asked to visualize temperature patterns or compare seasonal temperature trends.
+description: Analyze and visualize the synthetic daily temperature dataset using approved data-cleaning, aggregation, and plotting methods. Use for temperature analysis or figure requests in this project.
 ---
 
 # Temperature plotting
 
-1. Read `data/README.md` for dataset documentation. Read the first line of the CSV as the authoritative unit metadata, in the format `# temperature_unit: <unit>`. Parse the value after the colon before loading the data table. The header is on line 2; use `pandas.read_csv(path, skiprows=1)` after validating the metadata. Recognize Celsius (°C) and Fahrenheit (°F); if the unit is missing, unsupported or conflicts with documentation, ask the user before proceeding. Load the accompanying [research.mplstyle](research.mplstyle) using Matplotlib (resolve the path relative to the skill directory). Preserve the declared unit during calculations and aggregation; do not convert unless explicitly requested.
-2. Inspect dates, units, duplicate records, missing observations, and whether TMAX is at least TMIN when both are available. Report anomalies without editing source data.
-3. Use the approved PLAN.md for metrics, dates, seasons, completeness thresholds, and trend methods. Ask for missing methodological choices rather than silently inventing them.
-4. Estimated daily mean is (TMAX + TMIN)/2 and requires both values. For separate high and low averages, use valid observations for each metric unless the approved plan specifies paired observations. Report counts and denominators.
-5. Aggregate directly from daily observations (do not average unweighted monthly or weekly averages). Weekly: Monday–Sunday, identify by week start date. Monthly: calendar year and month. Seasonal: MAM, JJA, SON, DJF unless the plan specifies otherwise; assign December to the following winter year. Annual: calendar year.
-6. Identify incomplete boundary periods and missing data, including absent dates by comparison with the expected daily calendar. Distinguish observed from imputed values, report both counts separately, and follow the approved plan for any reconstruction. Apply approved completeness criteria per metric using expected calendar days, including leap days. Do not silently interpolate. Distinguish partial periods from complete periods. Keep missing periods visible as gaps in time series.
-7. Create equivalent figures at requested temporal resolutions using the same style, metric colors and units. Use true chronological dates; for seasonal comparisons use season year. Label the y-axis dynamically using the declared unit, e.g., `Temperature (°C)` for Celsius or `Temperature (°F)` for Fahrenheit and clearly identify the aggregation resolution, time period and synthetic data status. Include trend lines only when approved/requested. Use readable date ticks, comparable axis limits where appropriate, and preserve the 4:3 canvas (avoid tight cropping).
+## Environment
+If Python or a Python library is needed, load and activate the available environment first:
 
-   Series styles (when comparing metrics):
-   - Minimum: blue `#0072B2`, solid, circle.
-   - Maximum: orange `#D55E00`, dashed, square.
-   - Mean: green `#009E73`, dash-dot, triangle.
-   - For season comparisons: spring `#009E73`, summer `#D55E00`, autumn `#E69F00`, winter `#0072B2`. Use panels or distinct line styles when comparing both season and metric.
-   - Use markers sparingly on dense time series. Trend lines should be distinguishable from observations and clearly labeled. Save PNG (300 DPI) and vector PDF with transparent backgrounds. Move the legend if it obscures data.
-8. Save runnable scripts in scripts/, aggregated tables including counts and coverage in results/, and figures in figures/. Use descriptive filenames containing metric, resolution and period.
-9. Verify a sample of aggregation calculations independently and record checks in AUDIT.md. Clearly label outputs as synthetic data.
+```bash
+module load miniconda
+conda activate python-common
+```
+
+Create runnable analysis and plotting scripts so the work can be reproduced. Use paths relative to the project root (or resolve the project root from the script location), and document how to run the scripts. Do not install packages or create environments; use the existing `python-common` environment and report any missing dependency.
+
+## Data and quality checks
+1. Read `data/README.md` and the CSV's first line before loading the table. The first line is metadata in the form `# temperature_unit: <unit>`; the header is on line 2. Parse the declared unit, then load the table with the metadata line skipped (for example, `pandas.read_csv(path, skiprows=1)`). Preserve the declared unit; do not convert or scale values. If metadata is missing, unsupported, or conflicts with the documentation, stop and ask the user.
+2. Keep the source CSV read-only. Check date parsing, duplicate dates, blank TMAX/TMIN values, absent dates against the expected daily calendar, and records where TMAX is below TMIN. Summarize anomalies and their counts; never silently repair or invent observations.
+3. Before analysis, create `PLAN.md` with the proposed cleaning workflow, metrics, date range, aggregation, completeness thresholds, trend methods, figures, and outputs. Make data cleaning the first analysis step. Review and agree on the plan with the user before executing it; update the plan if decisions change. Follow the approved `PLAN.md`; if a necessary choice is missing, ask before proceeding. Save cleaned data to a new file and clearly document exclusions, flags, or approved reconstruction.
+
+## Aggregation
+- Daily mean is `(TMAX + TMIN) / 2` and is valid only when both values are present. For separate TMAX/TMIN averages, use valid observations for each metric unless the approved plan says to use paired days. Report valid counts and denominators.
+- Aggregate directly from daily observations, not by averaging unweighted period averages. Weekly periods run Monday–Sunday and are identified by their start date; monthly and annual periods use calendar boundaries.
+- Seasons are MAM, JJA, SON, and DJF unless the plan specifies otherwise. Assign December to the following winter year. The coverage starts on 1994-12-01, which supports winter 1995; 1994 is an incomplete boundary year. The coverage ends on 2024-12-31, so winter 2025 is incomplete. Keep incomplete periods distinct and visible; do not silently drop them.
+- For each period and metric, calculate coverage against the expected calendar days, including leap days. Follow the plan's completeness threshold. Distinguish observed, missing, and approved imputed values and report their counts separately. Do not interpolate unless the plan explicitly approves a method.
+
+## Figures
+- Apply this skill's `research.mplstyle` using a path resolved relative to the skill directory. Produce comparable figures with true chronological dates (or season year for seasonal comparisons), appropriate date ticks, readable legends, and axis limits that support comparison.
+- Label the temperature axis with the declared unit (for example, `Temperature (°C)`). Identify the metric, aggregation resolution, time period, and synthetic-data status in titles, labels, or an unobtrusive annotation. Add trend lines only if approved or requested, and label them clearly.
+- When comparing metrics, use consistent styles: TMIN blue `#0072B2` (solid, circle), TMAX orange `#D55E00` (dashed, square), and daily mean green `#009E73` (dash-dot, triangle). For season comparisons, use spring `#009E73`, summer `#D55E00`, autumn `#E69F00`, and winter `#0072B2`; use panels or distinct line styles when also comparing metrics. Use markers sparingly on dense series.
+- Keep the style's 8 × 6 inch (4:3) canvas, transparent background, Arial with DejaVu Sans fallback, 16 pt title, 14 pt axis labels, 12 pt tick and legend text, 2 pt lines, and 6 pt markers. Remove top and right spines and disable gridlines. Place the legend upper right unless it overlaps data; use a transparent, frameless, single-column legend.
+- Save each requested plot as a transparent PNG at 300 DPI (2400 × 1800 pixels). Do not use tight bounding-box cropping. Do not create PDF, SVG, or other figure formats.
+- Also create one combined PNG containing every individual plot PNG generated for the current task, arranged so all plots remain readable. Do not include unrelated PNGs.
+
+## Outputs and validation
+- Save runnable scripts in `scripts/`, cleaned data and aggregated tables with counts and coverage in appropriate output folders, and individual and combined figures in `figures/`. Scripts must implement the approved plan end to end, run from the documented project environment, and avoid modifying the source CSV or overwriting existing outputs without approval. Use descriptive filenames that identify each artifact and, for figures and tables, the metric, resolution, and period.
+- Independently verify a sample of aggregation calculations. Create or update `AUDIT.md` with data-quality findings and decisions, calculation spot-checks, key methods and parameters, script paths and rerun instructions, environment/package versions where available, output paths, and any deviations from `PLAN.md`.
+- Before reporting completion, rerun the documented scripts (or verify their reproducibility in the agreed environment) and validate the PNG dimensions, labels, units, synthetic-data marking, calculations, period boundaries, completeness handling, legend readability, and absence of plot overlap. Report all output paths and any deviations from the approved plan or these standards.
