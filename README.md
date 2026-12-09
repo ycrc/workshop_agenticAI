@@ -1,6 +1,6 @@
 # Workshop: AI Agents on Yale Clusters
 
-This repo provides the hands-on exercises for the workshop on using coding agents for research computing. Each folder is a self-contained exercise with its own README containing detailed instructions.
+This repo provides the hands-on exercises for the workshop on using coding agents for research computing.
 
 | Exercise&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Description |
 |---|---|
@@ -31,21 +31,16 @@ This repo provides the hands-on exercises for the workshop on using coding agent
    salloc --partition=agent --time=04:00:00 --mem=8G
    ```
 
-4. When the session starts on the compute node, change into the exercise folder you want to work on and launch Claude Code:
+4. When the session starts on the compute node, launch Claude Code:
 
    ```bash
-   cd <exercise-folder>
    claude
    ```
 
-   Then follow the README in that folder. To switch exercises, exit Claude Code with `/exit` and repeat this step in the next folder.
-
 ## About `CLAUDE.md`
 
-The repo root contains a [`CLAUDE.md`](CLAUDE.md) file. Claude Code reads it automatically at the start of every session, including when you launch it from inside an exercise folder, and treats its contents as standing instructions. Here it tells the agent to:
+The repo root contains a [`CLAUDE.md`](CLAUDE.md) file. Claude Code reads it automatically at the start of every session, and treats its contents as standing instructions. Here it tells the agent to:
 
 - keep work light and not submit batch jobs or install packages
 - run all Python in the `python-common` conda environment
-- stay inside the current exercise folder and write outputs to new files instead of editing inputs
-
-You can use a `CLAUDE.md` like this in your own projects to record conventions the agent should always follow.
+- stay inside the current folder and write outputs to new files instead of editing inputs

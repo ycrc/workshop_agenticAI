@@ -6,8 +6,6 @@ Run a small research project on 30 years of daily temperature data with an agent
 
 | File | Description |
 |---|---|
-| [.claude/skills/temperature-plotting/SKILL.md](.claude/skills/temperature-plotting/SKILL.md) | Project instructions for data checks, aggregation, figures, and validation |
-| [.claude/skills/temperature-plotting/research.mplstyle](.claude/skills/temperature-plotting/research.mplstyle) | Matplotlib figure style |
 | [data/README.md](data/README.md) | Dataset format, units, coverage, and known characteristics |
 | [data/nyc_daily_temperature_synthetic.csv](data/nyc_daily_temperature_synthetic.csv) | About 10,700 days of **synthetic** NYC-style daily highs and lows in °C, 1994-12-01 to 2024-12-31; blank values and missing dates are intentional |
 

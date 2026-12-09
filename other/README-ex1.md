@@ -13,10 +13,9 @@ The required Python environment, `python-common`, is specified in the repository
 
 ## Steps
 
-1. Start Claude Code in this folder:
+1. Start the agent:
 
    ```bash
-   cd ex1-slurm
    claude
    ```
 
